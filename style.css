@@ -301,10 +301,57 @@ h1 {
   padding-top: 12rem;
 }
 .title1 {
-  /* background-color: #111827; */
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   gap: 14px;
+}
+.hero-title1 {
+  font-size: 64px;
+  font-weight: 600;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  white-space: nowrap;
+}
+.flip-wrapper {
+  position: relative;
+  display: inline-block;
+  height: 1.5em;
+  overflow: hidden;
+  min-width: 450px;
+}
+
+.flip-text {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 64px;
+  font-weight: 600;
+  color: #fff;
+  opacity: 0;
+}
+
+.dream {
+  animation: dreamFlip 4s infinite;
+}
+
+.perfect {
+  animation: perfectFlip 4s infinite;
+}
+
+@keyframes dreamFlip {
+  0% { transform: translateY(0); opacity: 1; }
+  40% { transform: translateY(0); opacity: 1; }
+  60% { transform: translateY(100%); opacity: 0; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+
+@keyframes perfectFlip {
+  0% { transform: translateY(-100%); opacity: 0; }
+  40% { transform: translateY(-100%); opacity: 0; }
+  60% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(0); opacity: 1; }
 }
 .hero-title {
   width: 50vw;
@@ -923,6 +970,19 @@ right:-10px;
   .subtitle {
     font-size: 3rem;
   }
+  .hero-title1{
+    font-size: 3.9rem;
+    flex-direction: column;
+    gap: 0;
+  }
+  .flip-wrapper{
+    display: flex;
+    flex-wrap: wrap;
+    min-width: 450px;
+  }
+  .flip-text{
+    font-size: 3.9rem;
+  }
   .hero-title {
     width: 100%;
     padding: 0 10px;
@@ -1049,5 +1109,18 @@ right:-10px;
     display: flex;
     flex-direction: column;
     gap: 0.8rem;
+  }
+  .hero-title1{
+    font-size: 2.5rem;
+    flex-direction: column;
+    gap: 0px;
+    flex-wrap: wrap;
+  }
+  .flip-wrapper{
+    display: flex;
+    min-width: 270px;
+  }
+  .flip-text{
+    font-size: 2.5rem;
   }
 }
